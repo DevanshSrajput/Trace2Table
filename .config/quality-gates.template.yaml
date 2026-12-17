@@ -1,0 +1,42 @@
+# SOLID OS Quality Gates Policy (Ratified for ADR-0002 / ADR-0003 / ADR-0004)
+
+version: 1
+project: Trace2Table
+governing_adr: ADR-0002
+
+gates:
+  hygiene_and_secrets:
+    blocking: true
+    local_command: "powershell -ExecutionPolicy Bypass -File ./scripts/check-secrets.ps1"
+    ci_tool: "github-actions-env-guard"
+
+  environment_validation:
+    blocking: true
+    local_command: "powershell -ExecutionPolicy Bypass -File ./scripts/validate-environment.ps1"
+
+  lint_and_format:
+    blocking: true
+    status: active
+    frontend_command: null
+    backend_command: "cd apps/api && uv run ruff check app tests migrations"
+
+  type_checking:
+    blocking: true
+    status: active
+    frontend_command: "cd apps/web && pnpm typecheck"
+    backend_command: "cd apps/api && uv run mypy app tests"
+
+  automated_tests:
+    blocking: true
+    status: active
+    unit_command: "cd apps/web && pnpm test"
+    integration_command: "cd apps/api && uv run pytest -v"
+    e2e_command: "cd apps/web && pnpm test:e2e"
+
+  accessibility_wcag_2_2_aa:
+    blocking: true
+    target_standard: "WCAG 2.2 Level AA"
+    viewports: ["360x800", "768x1024", "1280x800"]
+    max_critical_serious_violations: 0
+    requires_keyboard_walkthrough: true
+    requires_reduced_motion_check: true
