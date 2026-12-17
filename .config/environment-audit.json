@@ -1,0 +1,47 @@
+{
+  "auditDate": "2026-12-16",
+  "workspacePath": "c:\\Personal Projects\\Trace2Table",
+  "hostOs": "Windows (PowerShell 5.1)",
+  "projectPhase": "greenfield-foundation",
+  "git": {
+    "installed": true,
+    "version": "2.56.1.windows.2",
+    "initialized": true,
+    "defaultBranch": "main",
+    "remoteConfigured": false
+  },
+  "toolchain": {
+    "node": { "available": true, "version": "v24.22.3" },
+    "npm": { "available": true, "version": "12.0.2" },
+    "pnpm": { "available": true, "version": "12.29.0" },
+    "yarn": { "available": true, "version": "1.22.22" },
+    "python": { "available": true, "version": "3.14.7" },
+    "uv": { "available": true, "version": "0.12.3" },
+    "pip": { "available": true },
+    "gh": { "available": true, "version": "2.106.1", "authenticatedUser": "DevanshSrajput" },
+    "agy": { "available": true },
+    "docker": { "available": false, "note": "Required if Docker Compose from Initial_Docs/TRD.md is ratified (ADR-0003)" },
+    "rtk": { "available": false, "note": "Not found in PATH or common user install locations (ADR-0008)" },
+    "gcloud": { "available": false },
+    "bq": { "available": false },
+    "kubectl": { "available": false }
+  },
+  "antigravityPlugins": {
+    "chrome-devtools-plugin": { "enabled": true, "scope": "global", "version": "1.14.0", "skills": ["a11y-debugging", "chrome-devtools", "cookie-debugging", "debug-optimize-lcp", "inspect-in-devtools", "memory-leak-debugging", "troubleshooting"] },
+    "context7": { "enabled": true, "scope": "global", "version": "1.0.1", "skills": ["context7-mcp"], "mcpTools": ["resolve-library-id", "query-docs"] },
+    "ponytail": { "enabled": true, "scope": "global", "skills": ["ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help", "ponytail-review"] },
+    "dak": { "enabled": true, "scope": "global", "version": "1.2.0", "note": "GCP Data Agent Kit; notebook & data-agent-kit MCPs active; GCP cloud MCPs unconfigured" },
+    "googlecloudtools.datacloud_telemetry": { "enabled": true, "scope": "global" }
+  },
+  "mcpServers": {
+    "globalConfigPath": "C:\\Users\\Admin\\.gemini\\config\\mcp_config.json",
+    "globalConfiguredServers": [],
+    "sessionActivePluginMcps": ["context7_context7", "dak_dak-data-agent-kit", "dak_dak-notebook"],
+    "workspaceProjectMcps": []
+  },
+  "workspaceCustomizations": {
+    "rootRules": "AGENTS.md",
+    "skillsDirectory": ".agents/skills",
+    "registeredSkills": ["agent-orchestrator", "quality-gate-audit", "decision-record"]
+  }
+}
