@@ -1,0 +1,50 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1345 >>
+stream
+BT
+/F1 16 Tf 1 0 0 1 54 750 Tm (TRACE2TABLE ? ILLUSTRATIVE DEMO REPORT) Tj
+/F1 10 Tf 1 0 0 1 54 730 Tm (NOTICE: SYNTHETIC PROTOTYPE RECORD ONLY ? NOT AN OFFICIAL LAB CERTIFICATE) Tj
+/F1 12 Tf 1 0 0 1 54 700 Tm (Document Title: Illustrative Batch Report ? DEMO-BATCH-003) Tj
+/F1 11 Tf 1 0 0 1 54 680 Tm (Product: Organic Brown Rice \(Demo\)) Tj
+/F1 11 Tf 1 0 0 1 54 662 Tm (Batch Reference: DEMO-BATCH-003) Tj
+/F1 11 Tf 1 0 0 1 54 644 Tm (Report Reference: DEMO-RPT-2026-003) Tj
+/F1 11 Tf 1 0 0 1 54 626 Tm (Issued Date \(Synthetic\): 2026-11-20) Tj
+/F1 11 Tf 1 0 0 1 54 596 Tm (Batch & Document Metadata Summary:) Tj
+/F1 10 Tf 1 0 0 1 54 576 Tm (- Pack Format: 1 kg Kraft Pouch) Tj
+/F1 10 Tf 1 0 0 1 54 558 Tm (- Source Reference: Synthetic Demo Harvest Lot C-18) Tj
+/F1 10 Tf 1 0 0 1 54 540 Tm (- Manufactured On: 2026-11-18 | Best Before: 2027-11-17) Tj
+/F1 10 Tf 1 0 0 1 54 522 Tm (- Illustrative demo PDF generated locally for Trace2Table prototype walkthrough.) Tj
+/F1 10 Tf 1 0 0 1 54 488 Tm (Scope Disclaimer:) Tj
+/F1 9 Tf 1 0 0 1 54 470 Tm (This file is a synthetic placeholder created to demonstrate Trace2Table's QR) Tj
+/F1 9 Tf 1 0 0 1 54 456 Tm (report experience. No laboratory accreditation, pass/fail finding, or health) Tj
+/F1 9 Tf 1 0 0 1 54 442 Tm (claim is asserted. Production pilots link to brand-authorized lab PDFs.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000317 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1714
+%%EOF
