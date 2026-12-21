@@ -13,9 +13,18 @@ class Base(DeclarativeBase):
     """Shared declarative base for all Trace2Table ORM models."""
 
 
+def normalize_database_url(url: str) -> str:
+    """Normalize postgres:// or postgresql:// URLs to use the psycopg v3 SQLAlchemy driver."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
 def build_engine(database_url: str | None = None) -> Engine:
     """Create a SQLAlchemy engine supporting PostgreSQL and SQLite fallback."""
-    url = database_url or get_settings().database_url
+    url = normalize_database_url(database_url or get_settings().database_url)
     connect_args: dict[str, Any] = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False

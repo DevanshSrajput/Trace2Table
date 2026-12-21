@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import get_settings
-from app.core.database import Base, build_engine
+from app.core.database import Base, build_engine, normalize_database_url
 from app.main import create_app
 from app.services.seed import reset_demo_data
 
@@ -37,6 +37,18 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[TestCli
         yield test_client
 
     get_settings.cache_clear()
+
+
+def test_normalize_database_url_uses_psycopg_driver() -> None:
+    assert (
+        normalize_database_url("postgres://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert (
+        normalize_database_url("postgresql://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert normalize_database_url("sqlite:///./local.db") == "sqlite:///./local.db"
 
 
 def test_health_endpoint(client: TestClient) -> None:
