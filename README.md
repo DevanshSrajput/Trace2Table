@@ -1,9 +1,32 @@
 # Trace2Table
 
-> **Status:** Prototype Built & Validated (`ADR-0001`–`ADR-0004`, `ADR-0006`–`ADR-0007` Accepted)  
+> **Status:** Live Prototype Deployed & Validated (`ADR-0001`–`ADR-0004`, `ADR-0006`–`ADR-0007` Accepted)  
 > **Owner:** SynthRun | **Framework:** SOLID OS
 
 Trace2Table turns a product's post-purchase QR touchpoint into a calm, mobile-first experience: immediate access to batch details and illustrative lab reports without marketing consent, followed by optional product discovery, explicit WhatsApp engagement, simulated reorder/subscription journeys, and event-derived analytics.
+
+---
+
+## Live Deployment (Railway — `production`)
+
+Hosted on Railway (`Postgres` + `api` + `web`) with automatic redeploys from `DevanshSrajput/Trace2Table@main`:
+
+- **Frontend Demo Launcher:** https://web-production-c74ec327.up.railway.app
+- **Sample QR Journeys:**
+  - https://web-production-c74ec327.up.railway.app/q/DEMO-QR-TOOR-001
+  - https://web-production-c74ec327.up.railway.app/q/DEMO-QR-MOONG-001
+  - https://web-production-c74ec327.up.railway.app/q/DEMO-QR-RICE-001
+  - https://web-production-c74ec327.up.railway.app/q/DEMO-QR-RETIRED-001 *(retired QR recovery state)*
+- **Engagement Dashboard:** https://web-production-c74ec327.up.railway.app/admin
+- **Backend API & Docs:** https://api-production-36860e7f.up.railway.app/docs
+- **Health Probe:** https://api-production-36860e7f.up.railway.app/api/v1/health
+
+### Railway Service Configuration Summary
+| Service | Root Directory | Key Configuration |
+|---|---|---|
+| `Postgres` | Managed template | Persistent PostgreSQL volume (`DATABASE_URL` shared to `api`) |
+| `api` | `/apps/api` | Runs `alembic upgrade head` + `uvicorn` on `$PORT`; healthcheck `/api/v1/health`; `CORS_ORIGINS` locked to the `web` domain; `DEMO_ADMIN_KEY` stored in Railway secrets |
+| `web` | `/apps/web` | Next.js production server (`next start -H 0.0.0.0 -p $PORT`); `NEXT_PUBLIC_API_BASE_URL` pointing to `api` `/api/v1` |
 
 ---
 
@@ -77,3 +100,4 @@ pnpm build
 | [`.agents/`](./.agents/README.md) | Native Antigravity workspace skills |
 | [`.config/`](./.config/README.md) | Environment audit, MCP integration plan, and quality-gate configuration |
 | [`scripts/`](./scripts/README.md) | Environment validation and secret-hygiene scripts |
+| [`client.md`](./client.md) | CEO/client meeting walkthrough guide and spoken pitch script |
