@@ -1,0 +1,81 @@
+name: Trace2Table CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  hygiene-and-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for committed .env files
+        run: |
+          if find . -maxdepth 4 -name ".env" -o -name ".env.*" ! -name ".env.example" | grep -q .; then
+            echo "Forbidden .env file committed"
+            exit 1
+          fi
+
+  backend-quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: trace2table
+          POSTGRES_PASSWORD: trace2table
+          POSTGRES_DB: trace2table
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install backend dependencies
+        working-directory: apps/api
+        run: uv sync --dev
+      - name: Ruff lint
+        working-directory: apps/api
+        run: uv run ruff check app tests migrations
+      - name: Mypy strict typecheck
+        working-directory: apps/api
+        run: uv run mypy app tests
+      - name: Run Alembic migration against PostgreSQL
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgresql+psycopg://trace2table:trace2table@localhost:5432/trace2table
+        run: uv run alembic upgrade head
+      - name: Run Pytest suite
+        working-directory: apps/api
+        run: uv run pytest -v
+
+  frontend-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: apps/web
+        run: pnpm install --frozen-lockfile
+      - name: TypeScript typecheck
+        working-directory: apps/web
+        run: pnpm typecheck
+      - name: Vitest unit tests
+        working-directory: apps/web
+        run: pnpm test
+      - name: Next.js production build
+        working-directory: apps/web
+        run: pnpm build
